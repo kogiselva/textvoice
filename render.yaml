@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: text-to-speech-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TTS_PROVIDER
+        value: elevenlabs
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_MODEL_ID
+        value: eleven_multilingual_v2
+      - key: MONGODB_URI
+        sync: false
